@@ -1,4 +1,4 @@
-import React from "react";
+import * as React from "react";
 import { StyleSheet, ScrollView, View, Text } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { RootStackParamList } from "../_layout";
@@ -10,8 +10,8 @@ export default function PostDetailScreen({ route }: Props) {
 
   return (
     <View style={styles.container}>
-      {/* Replace this with your code for the details of an item, use properties ! */}
-    </View>
+    <Text style={styles.title}>{title}</Text>
+      <Text style={styles.content}>{content}</Text>    </View>
   );
 }
 
