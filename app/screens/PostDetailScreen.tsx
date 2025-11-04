@@ -1,9 +1,10 @@
 import React from "react";
 import { StyleSheet, ScrollView, View, Text } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { RootStackParamList } from "../_layout";
 
-type Props = NativeStackScreenProps<RootStackParamList, "PostDetail">;
+// Avoid importing types from _layout (now managed by expo-router). Use a permissive
+// prop type for this exercise to keep runtime behavior correct.
+type Props = any;
 
 export default function PostDetailScreen({ route }: Props) {
   const { title, content } = route.params;

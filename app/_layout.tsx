@@ -1,25 +1,9 @@
 import "react-native-reanimated";
-
 import React from "react";
-import { Pressable, Text } from "react-native";
-import { NavigationContainer } from "@react-navigation/native";
-import { createDrawerNavigator } from "@react-navigation/drawer";
-import CoursesTabNavigator from "./screens/Courses/CoursesTabNavigator";
-import ProfileScreen from "./screens/ProfileScreen";
+import { Slot } from "expo-router";
 
-const Drawer = createDrawerNavigator();
-
-export default function RootLayout() {
-  return (
-    <NavigationContainer>
-      <Drawer.Navigator initialRouteName="Courses">
-        <Drawer.Screen
-          name="Courses"
-          component={CoursesTabNavigator}
-          options={{ title: "Courses" }}
-        />
-        <Drawer.Screen name="MyProfile" component={ProfileScreen} options={{ title: "My Profile" }} />
-      </Drawer.Navigator>
-    </NavigationContainer>
-  );
+// expo-router expects the layout to render a Slot. Keep this file minimal so
+// the router's file-based routing works as intended.
+export default function Layout() {
+  return <Slot />;
 }
