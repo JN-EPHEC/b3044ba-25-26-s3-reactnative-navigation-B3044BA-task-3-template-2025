@@ -1,16 +1,9 @@
 import "react-native-reanimated";
+import React from "react";
+import { Slot } from "expo-router";
 
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import PostListScreen from "./screens/PostListScreen";
-import PostDetailScreen from "./screens/PostDetailScreen";
-
-export type RootStackParamList = {
-  PostList: undefined;
-  PostDetail: { postId: string; title: string; content: string };
-};
-
-export default function RootLayout() {
-  const Stack = createNativeStackNavigator<RootStackParamList>();
-
-  return <>{/* Your code here for the stack navigator */}</>;
+// expo-router expects the layout to render a Slot. Keep this file minimal so
+// the router's file-based routing works as intended.
+export default function Layout() {
+  return <Slot />;
 }
