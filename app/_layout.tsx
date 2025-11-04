@@ -1,5 +1,7 @@
 import "react-native-reanimated";
 
+import React from "react";
+import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import PostListScreen from "./screens/PostListScreen";
 import PostDetailScreen from "./screens/PostDetailScreen";
@@ -12,5 +14,16 @@ export type RootStackParamList = {
 export default function RootLayout() {
   const Stack = createNativeStackNavigator<RootStackParamList>();
 
-  return <>{/* Your code here for the stack navigator */}</>;
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="PostList">
+        <Stack.Screen name="PostList" component={PostListScreen} options={{ title: "Posts" }} />
+        <Stack.Screen
+          name="PostDetail"
+          component={PostDetailScreen}
+          options={({ route }) => ({ title: route.params.title })}
+        />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
 }
