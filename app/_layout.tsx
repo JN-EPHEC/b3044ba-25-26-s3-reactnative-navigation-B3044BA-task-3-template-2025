@@ -1,29 +1,25 @@
 import "react-native-reanimated";
 
 import React from "react";
+import { Pressable, Text } from "react-native";
 import { NavigationContainer } from "@react-navigation/native";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import PostListScreen from "./screens/PostListScreen";
-import PostDetailScreen from "./screens/PostDetailScreen";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import CoursesTabNavigator from "./screens/Courses/CoursesTabNavigator";
+import ProfileScreen from "./screens/ProfileScreen";
 
-export type RootStackParamList = {
-  PostList: undefined;
-  PostDetail: { postId: string; title: string; content: string };
-};
+const Drawer = createDrawerNavigator();
 
 export default function RootLayout() {
-  const Stack = createNativeStackNavigator<RootStackParamList>();
-
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="PostList">
-        <Stack.Screen name="PostList" component={PostListScreen} options={{ title: "Posts" }} />
-        <Stack.Screen
-          name="PostDetail"
-          component={PostDetailScreen}
-          options={({ route }) => ({ title: route.params.title })}
+      <Drawer.Navigator initialRouteName="Courses">
+        <Drawer.Screen
+          name="Courses"
+          component={CoursesTabNavigator}
+          options={{ title: "Courses" }}
         />
-      </Stack.Navigator>
+        <Drawer.Screen name="MyProfile" component={ProfileScreen} options={{ title: "My Profile" }} />
+      </Drawer.Navigator>
     </NavigationContainer>
   );
 }
